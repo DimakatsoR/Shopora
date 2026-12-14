@@ -47,82 +47,81 @@ class _ProductCardState extends State<ProductCard> {
             )
           ],
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+       child: 
+       
+Column(
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: [
 
-            // TOP ROW
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                const Spacer(),
-                IconButton(
-                  padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(),
-                  onPressed: () {
-                    setState(() {
-                      isFavorite = !isFavorite;
-                    });
-                  },
-                  icon: Icon(
-                    isFavorite ? Icons.favorite : Icons.favorite_border,
-                    color: isFavorite ? Colors.red : Colors.grey,
-                    size: 24,
-                  ),
-                ),
-              ],
-            ),
-
-            const SizedBox(height: 6),
-
-            // IMAGE
-            Center(
-              child: Image.asset(
-                product.thumbnail,
-                height: 140,
-                fit: BoxFit.contain,
-              ),
-            ),
-
-            const SizedBox(height: 6),
-
-            // NAME
-            Text(
-              product.name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.poppins(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-
-            const SizedBox(height: 4),
-
-            // DESCRIPTION
-            Text(
-              product.description,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.poppins(
-                fontSize: 11,
-                color: Colors.grey,
-              ),
-            ),
-
-            const SizedBox(height: 6),
-
-            // PRICE
-            Text(
-              'R${product.price.toStringAsFixed(2)}',
-              style: GoogleFonts.poppins(
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ],
+    // TOP ROW
+    Align(
+      alignment: Alignment.centerRight,
+      child: IconButton(
+        padding: EdgeInsets.zero,
+        constraints: const BoxConstraints(),
+        visualDensity: VisualDensity.compact,
+        onPressed: () {
+          setState(() {
+            isFavorite = !isFavorite;
+          });
+        },
+        icon: Icon(
+          isFavorite ? Icons.favorite : Icons.favorite_border,
+          color: isFavorite ? Colors.red : Colors.grey,
+          size: 22,
         ),
+      ),
+    ),
+
+    // IMAGE
+    Expanded(
+      child: Center(
+        child: Image.asset(
+          product.thumbnail,
+          fit: BoxFit.contain,
+        ),
+      ),
+    ),
+
+    const SizedBox(height: 4),
+
+    // NAME
+    Text(
+      product.name,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: GoogleFonts.poppins(
+        fontSize: 13,
+        fontWeight: FontWeight.w600,
+      ),
+    ),
+
+    const SizedBox(height: 2),
+
+    // DESCRIPTION
+    Text(
+      product.description,
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      style: GoogleFonts.poppins(
+        fontSize: 10,
+        color: Colors.grey,
+      ),
+    ),
+
+    const SizedBox(height: 4),
+
+    // PRICE
+    Text(
+      'R${product.price.toStringAsFixed(2)}',
+      style: GoogleFonts.poppins(
+        fontSize: 15,
+        fontWeight: FontWeight.w700,
+      ),
+    ),
+  ],
+)
+
       ),
     );
   }

@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lucide_flutter/lucide_flutter.dart';
@@ -13,7 +14,10 @@ class _ProfileState extends State<Profile> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-       appBar: AppBar(
+      backgroundColor: Colors.white,
+
+      // APP BAR
+      appBar: AppBar(
         elevation: 0,
         backgroundColor: Colors.white,
         title: Text(
@@ -25,11 +29,15 @@ class _ProfileState extends State<Profile> {
           ),
         ),
       ),
+
+      // BODY
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+
+            // ACCOUNT
             buildSectionHeader("ACCOUNT"),
             buildSection([
               SettingsTile(
@@ -59,6 +67,7 @@ class _ProfileState extends State<Profile> {
 
             const SizedBox(height: 20),
 
+            // SHOPPING
             buildSectionHeader("SHOPPING"),
             buildSection([
               SettingsTile(
@@ -82,6 +91,7 @@ class _ProfileState extends State<Profile> {
 
             const SizedBox(height: 20),
 
+            // APP SETTINGS
             buildSectionHeader("APP SETTINGS"),
             buildSection([
               SettingsTile(
@@ -105,6 +115,7 @@ class _ProfileState extends State<Profile> {
 
             const SizedBox(height: 20),
 
+            // SUPPORT
             buildSectionHeader("SUPPORT"),
             buildSection([
               SettingsTile(
@@ -128,6 +139,7 @@ class _ProfileState extends State<Profile> {
 
             const SizedBox(height: 20),
 
+            // LEGAL & SECURITY
             buildSectionHeader("LEGAL & SECURITY"),
             buildSection([
               SettingsTile(
@@ -168,7 +180,7 @@ class _ProfileState extends State<Profile> {
     );
   }
 
-  // 📌 Section Container
+  // SECTION CONTAINER
   Widget buildSection(List<Widget> children) {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 8),
@@ -176,16 +188,22 @@ class _ProfileState extends State<Profile> {
         color: const Color(0xFFF7F7F7),
         borderRadius: BorderRadius.circular(12),
       ),
-      child: Column(children: children),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: Column(
+          children: children,
+        ),
+      ),
     );
   }
 
+  // SECTION HEADER
   Widget buildSectionHeader(String title) {
     return Padding(
       padding: const EdgeInsets.only(left: 4, bottom: 6),
       child: Text(
         title,
-        style: const TextStyle(
+        style: GoogleFonts.inter(
           fontSize: 12,
           fontWeight: FontWeight.w600,
           letterSpacing: 1.2,
@@ -195,11 +213,19 @@ class _ProfileState extends State<Profile> {
     );
   }
 
+  // DIVIDER
   Widget divider() {
-    return Divider(height: 1, color: Colors.grey.shade300);
+    return Divider(
+      height: 1,
+      thickness: 0.7,
+      color: Colors.grey.shade300,
+      indent: 16,
+      endIndent: 16,
+    );
   }
 }
 
+// SETTINGS TILE
 class SettingsTile extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -214,25 +240,33 @@ class SettingsTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      leading: Icon(icon),
-      title: Text(title),
-      trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-      onTap: onTap,
+    return Material(
+      color: Colors.transparent,
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 2,
+        ),
+        leading: Icon(
+          icon,
+          color: Colors.black87,
+          size: 22,
+        ),
+        title: Text(
+          title,
+          style: GoogleFonts.inter(
+            fontSize: 14,
+            fontWeight: FontWeight.w500,
+            color: Colors.black87,
+          ),
+        ),
+        trailing: const Icon(
+          Icons.arrow_forward_ios,
+          size: 15,
+          color: Colors.grey,
+        ),
+        onTap: onTap,
+      ),
     );
   }
 }
-  Widget buildSection(List<Widget> children) {
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 8),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF7F7F7),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(children: children),
-    );
-  }
-
- Widget divider() {
-    return Divider(height: 1, color: Colors.grey.shade300);
-  }
